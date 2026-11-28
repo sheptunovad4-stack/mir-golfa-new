@@ -17,18 +17,21 @@ func NewRepository(db *sql.DB) *Repository {
 	return &Repository{db: db}
 }
 
-// ListExamples — пример чтения таблицы SQLite.
-func (r *Repository) ListExamples(ctx context.Context) ([]domain.Example, error) {
-	rows, err := r.db.QueryContext(ctx, `SELECT id, title FROM examples ORDER BY id`)
+// ListNews — пример чтения таблицы SQLite.
+func (r *Repository) ListNews(ctx context.Context) ([]domain.News, error) {
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT id, title, summary, published_at, tournament_id, COALESCE(source_url, '') 
+		FROM news
+	`)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 
-	items := make([]domain.Example, 0)
+	items := make([]domain.News, 0)
 	for rows.Next() {
-		var item domain.Example
-		if err := rows.Scan(&item.ID, &item.Title); err != nil {
+		var item domain.News
+		if err := rows.Scan(&item.ID, &item.Title, &item.Summary, &item.PublishedAt, &item.TournamentId, &item.SourceUrl); err != nil {
 			return nil, err
 		}
 		items = append(items, item)

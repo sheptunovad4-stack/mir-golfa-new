@@ -9,7 +9,7 @@ import (
 // Repository — контракт с хранилищем.
 // Сервис не должен знать, что данные находятся в SQLite.
 type Repository interface {
-	ListExamples(ctx context.Context) ([]domain.Example, error)
+	ListNews(ctx context.Context) ([]domain.News, error)
 
 	// TODO: методы получения данных из ваших таблиц.
 	// Например: ListPlayers(ctx context.Context) ([]domain.Player, error)
@@ -23,8 +23,8 @@ func NewService(repo Repository) *Service {
 	return &Service{repo: repo}
 }
 
-func (s *Service) ListExamples(ctx context.Context) ([]domain.Example, error) {
-	return s.repo.ListExamples(ctx)
+func (s *Service) ListNews(ctx context.Context) ([]domain.News, error) {
+	return s.repo.ListNews(ctx)
 }
 
 // TODO: добавьте методы сервиса для своей предметной области.

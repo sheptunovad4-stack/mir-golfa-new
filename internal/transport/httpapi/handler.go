@@ -25,7 +25,7 @@ func (h *Handler) Routes() http.Handler {
 			"name": "Go + SQLite: учебный шаблон",
 			"routes": []string{
 				"GET /health",
-				"GET /api/examples",
+				"GET /api/news",
 			},
 		})
 	})
@@ -35,7 +35,7 @@ func (h *Handler) Routes() http.Handler {
 	})
 
 	// Пример: получаем данные из SQLite и возвращаем JSON.
-	mux.HandleFunc("GET /api/examples", h.listExamples)
+	mux.HandleFunc("GET /api/news", h.listNews)
 
 	// TODO: добавьте здесь GET /api/players, GET /api/tournaments и т. д.
 	// Для каждого маршрута напишите обработчик по образцу listExamples.
@@ -47,8 +47,8 @@ func (h *Handler) Routes() http.Handler {
 	return mux
 }
 
-func (h *Handler) listExamples(w http.ResponseWriter, r *http.Request) {
-	data, err := h.service.ListExamples(r.Context())
+func (h *Handler) listNews(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListNews(r.Context())
 	respond(w, data, err)
 }
 
