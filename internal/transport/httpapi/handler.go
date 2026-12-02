@@ -26,6 +26,13 @@ func (h *Handler) Routes() http.Handler {
 			"routes": []string{
 				"GET /health",
 				"GET /api/news",
+				"GET /api/tournaments",
+				"GET /api/players",
+				"GET /api/venues",
+				"GET /api/countries",
+				"GET /api/participations",
+				"GET /api/rounds",
+				"GET /api/results-by-hole",
 			},
 		})
 	})
@@ -34,11 +41,15 @@ func (h *Handler) Routes() http.Handler {
 		writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 	})
 
-	// Пример: получаем данные из SQLite и возвращаем JSON.
+	// Получаем данные из SQLite и возвращаем JSON.
 	mux.HandleFunc("GET /api/news", h.listNews)
-
-	// TODO: добавьте здесь GET /api/players, GET /api/tournaments и т. д.
-	// Для каждого маршрута напишите обработчик по образцу listExamples.
+	mux.HandleFunc("GET /api/tournaments", h.listTournaments)
+	mux.HandleFunc("GET /api/players", h.listPlayers)
+	mux.HandleFunc("GET /api/venues", h.listVenues)
+	mux.HandleFunc("GET /api/countries", h.listCountries)
+	mux.HandleFunc("GET /api/participations", h.listParticipations)
+	mux.HandleFunc("GET /api/rounds", h.listRounds)
+	mux.HandleFunc("GET /api/results-by-hole", h.listResultsByHole)
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusNotFound, map[string]string{"error": "route not found"})
@@ -49,6 +60,41 @@ func (h *Handler) Routes() http.Handler {
 
 func (h *Handler) listNews(w http.ResponseWriter, r *http.Request) {
 	data, err := h.service.ListNews(r.Context())
+	respond(w, data, err)
+}
+
+func (h *Handler) listTournaments(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListTournaments(r.Context())
+	respond(w, data, err)
+}
+
+func (h *Handler) listPlayers(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListPlayers(r.Context())
+	respond(w, data, err)
+}
+
+func (h *Handler) listVenues(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListVenues(r.Context())
+	respond(w, data, err)
+}
+
+func (h *Handler) listCountries(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListCountries(r.Context())
+	respond(w, data, err)
+}
+
+func (h *Handler) listParticipations(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListParticipations(r.Context())
+	respond(w, data, err)
+}
+
+func (h *Handler) listRounds(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListRounds(r.Context())
+	respond(w, data, err)
+}
+
+func (h *Handler) listResultsByHole(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListResultsByHole(r.Context())
 	respond(w, data, err)
 }
 
