@@ -9,10 +9,14 @@ import (
 // Repository — контракт с хранилищем.
 // Сервис не должен знать, что данные находятся в SQLite.
 type Repository interface {
-	ListExamples(ctx context.Context) ([]domain.Example, error)
-
-	// TODO: методы получения данных из ваших таблиц.
-	// Например: ListPlayers(ctx context.Context) ([]domain.Player, error)
+	ListNews(ctx context.Context) ([]domain.News, error)
+	ListTournaments(ctx context.Context) ([]domain.Tournaments, error)
+	ListPlayers(ctx context.Context) ([]domain.Players, error)
+	ListVenues(ctx context.Context) ([]domain.Venues, error)
+	ListCountries(ctx context.Context) ([]domain.Countries, error)
+	ListParticipations(ctx context.Context) ([]domain.Participations, error)
+	ListRounds(ctx context.Context) ([]domain.Rounds, error)
+	ListResultsByHole(ctx context.Context) ([]domain.ResultsByHole, error)
 }
 
 type Service struct {
@@ -23,9 +27,34 @@ func NewService(repo Repository) *Service {
 	return &Service{repo: repo}
 }
 
-func (s *Service) ListExamples(ctx context.Context) ([]domain.Example, error) {
-	return s.repo.ListExamples(ctx)
+func (s *Service) ListNews(ctx context.Context) ([]domain.News, error) {
+	return s.repo.ListNews(ctx)
 }
 
-// TODO: добавьте методы сервиса для своей предметной области.
-// Здесь будут проверки и бизнес-правила; SQL сюда писать не нужно.
+func (s *Service) ListTournaments(ctx context.Context) ([]domain.Tournaments, error) {
+	return s.repo.ListTournaments(ctx)
+}
+
+func (s *Service) ListPlayers(ctx context.Context) ([]domain.Players, error) {
+	return s.repo.ListPlayers(ctx)
+}
+
+func (s *Service) ListVenues(ctx context.Context) ([]domain.Venues, error) {
+	return s.repo.ListVenues(ctx)
+}
+
+func (s *Service) ListCountries(ctx context.Context) ([]domain.Countries, error) {
+	return s.repo.ListCountries(ctx)
+}
+
+func (s *Service) ListParticipations(ctx context.Context) ([]domain.Participations, error) {
+	return s.repo.ListParticipations(ctx)
+}
+
+func (s *Service) ListRounds(ctx context.Context) ([]domain.Rounds, error) {
+	return s.repo.ListRounds(ctx)
+}
+
+func (s *Service) ListResultsByHole(ctx context.Context) ([]domain.ResultsByHole, error) {
+	return s.repo.ListResultsByHole(ctx)
+}
