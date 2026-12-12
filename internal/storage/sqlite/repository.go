@@ -260,3 +260,48 @@ func (r *Repository) ListResultsByHole(ctx context.Context) ([]domain.ResultsByH
 	}
 	return items, rows.Err()
 }
+
+// ListTournamentResults — JOIN пяти таблиц: турнир, площадка, участие, игрок, раунд.
+// ID турнира передаётся через плейсхолдер ?, а не вставляется в строку запроса.
+func (r *Repository) ListTournamentResults(ctx context.Context, tournamentID int64) ([]domain.TournamentResult, error) {
+	rows, err := r.db.QueryContext(ctx, `
+		SELECT t.title,
+		       COALESCE(v.name, ''),
+		       p.last_name || ' ' || p.first_name,
+		       COALESCE(pa.category, ''),
+		       COALESCE(pa.handicap, 0),
+		       ro.round_number,
+		       COALESCE(ro.total_score, 0),
+		       COALESCE(ro.score_to_par, 0)
+		FROM tournaments t
+		LEFT JOIN venues v ON v.id = t.venue_id
+		JOIN participations pa ON pa.tournament_id = t.id
+		JOIN players p ON p.id = pa.player_id
+		JOIN rounds ro ON ro.participation_id = pa.id
+		WHERE t.id = ?
+		ORDER BY ro.round_number, ro.score_to_par, p.last_name
+	`, tournamentID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	items := make([]domain.TournamentResult, 0)
+	for rows.Next() {
+		var item domain.TournamentResult
+		if err := rows.Scan(
+			&item.Tournament,
+			&item.Venue,
+			&item.Player,
+			&item.Category,
+			&item.Handicap,
+			&item.RoundNumber,
+			&item.TotalScore,
+			&item.ScoreToPar,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, item)
+	}
+	return items, rows.Err()
+}

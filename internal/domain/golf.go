@@ -65,3 +65,15 @@ type ResultsByHole struct {
 	Shots      int64 `json:"shots"`
 	RoundId    int64 `json:"round_id"`
 }
+
+// TournamentResult — результат игрока в турнире (объединение нескольких таблиц).
+type TournamentResult struct {
+	Tournament  string  `json:"tournament"`
+	Venue       string  `json:"venue"`
+	Player      string  `json:"player"`
+	Category    string  `json:"category"`
+	Handicap    float32 `json:"handicap"`
+	RoundNumber int64   `json:"round_number"`
+	TotalScore  int64   `json:"total_score"`
+	ScoreToPar  int64   `json:"score_to_par"`
+}

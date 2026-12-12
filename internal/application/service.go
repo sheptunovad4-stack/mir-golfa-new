@@ -17,6 +17,7 @@ type Repository interface {
 	ListParticipations(ctx context.Context) ([]domain.Participations, error)
 	ListRounds(ctx context.Context) ([]domain.Rounds, error)
 	ListResultsByHole(ctx context.Context) ([]domain.ResultsByHole, error)
+	ListTournamentResults(ctx context.Context, tournamentID int64) ([]domain.TournamentResult, error)
 }
 
 type Service struct {
@@ -57,4 +58,9 @@ func (s *Service) ListRounds(ctx context.Context) ([]domain.Rounds, error) {
 
 func (s *Service) ListResultsByHole(ctx context.Context) ([]domain.ResultsByHole, error) {
 	return s.repo.ListResultsByHole(ctx)
+}
+
+// ListTournamentResults — итоги турнира: лучший результат в начале списка.
+func (s *Service) ListTournamentResults(ctx context.Context, tournamentID int64) ([]domain.TournamentResult, error) {
+	return s.repo.ListTournamentResults(ctx, tournamentID)
 }
