@@ -17,6 +17,12 @@ type Repository interface {
 	ListParticipations(ctx context.Context) ([]domain.Participations, error)
 	ListRounds(ctx context.Context) ([]domain.Rounds, error)
 	ListResultsByHole(ctx context.Context) ([]domain.ResultsByHole, error)
+	ListTournamentResults(ctx context.Context, tournamentID int64) ([]domain.TournamentResult, error)
+	ListTournamentDetails(ctx context.Context) ([]domain.TournamentDetail, error)
+	ListNewsWithTournament(ctx context.Context) ([]domain.NewsWithTournament, error)
+	ListTournamentPlayers(ctx context.Context, tournamentID int64) ([]domain.TournamentPlayer, error)
+	ListPlayerHoles(ctx context.Context, playerID int64) ([]domain.PlayerHole, error)
+	ListPlayerStats(ctx context.Context) ([]domain.PlayerStats, error)
 }
 
 type Service struct {
@@ -57,4 +63,29 @@ func (s *Service) ListRounds(ctx context.Context) ([]domain.Rounds, error) {
 
 func (s *Service) ListResultsByHole(ctx context.Context) ([]domain.ResultsByHole, error) {
 	return s.repo.ListResultsByHole(ctx)
+}
+
+// ListTournamentResults — итоги турнира: лучший результат в начале списка.
+func (s *Service) ListTournamentResults(ctx context.Context, tournamentID int64) ([]domain.TournamentResult, error) {
+	return s.repo.ListTournamentResults(ctx, tournamentID)
+}
+
+func (s *Service) ListTournamentDetails(ctx context.Context) ([]domain.TournamentDetail, error) {
+	return s.repo.ListTournamentDetails(ctx)
+}
+
+func (s *Service) ListNewsWithTournament(ctx context.Context) ([]domain.NewsWithTournament, error) {
+	return s.repo.ListNewsWithTournament(ctx)
+}
+
+func (s *Service) ListTournamentPlayers(ctx context.Context, tournamentID int64) ([]domain.TournamentPlayer, error) {
+	return s.repo.ListTournamentPlayers(ctx, tournamentID)
+}
+
+func (s *Service) ListPlayerHoles(ctx context.Context, playerID int64) ([]domain.PlayerHole, error) {
+	return s.repo.ListPlayerHoles(ctx, playerID)
+}
+
+func (s *Service) ListPlayerStats(ctx context.Context) ([]domain.PlayerStats, error) {
+	return s.repo.ListPlayerStats(ctx)
 }
