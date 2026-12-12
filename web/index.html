@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мир Гольфа</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/tournaments">⛳ Мир Гольфа</a>
+      <nav class="menu" aria-label="Разделы">
+        <a href="#/tournaments" data-section="tournaments">Турниры</a>
+        <a href="#/players" data-section="players">Игроки</a>
+        <a href="#/news" data-section="news">Новости</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="intro">Календарь турниров, игроки и новости гольфа. Данные приходят из базы SQLite через JSON API.</p>
+    <!-- Сюда app.js выводит данные -->
+    <section id="content" aria-live="polite"></section>
+  </main>
+
+  <footer class="container footer">
+    Учебный проект · Go + SQLite · <a href="/api/">описание API</a>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
