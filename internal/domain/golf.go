@@ -82,6 +82,8 @@ type TournamentResult struct {
 type TournamentDetail struct {
 	ID        int64  `json:"id"`
 	Title     string `json:"title"`
+	Type      string `json:"type"`
+	Status    string `json:"status"`
 	StartDate string `json:"start_date"`
 	EndDate   string `json:"end_date"`
 	Venue     string `json:"venue"`
@@ -116,6 +118,7 @@ type PlayerHole struct {
 
 // PlayerStats — сводка по игроку (JOIN + GROUP BY: players, participations, rounds).
 type PlayerStats struct {
+	ID          int64   `json:"id"`
 	Player      string  `json:"player"`
 	Tournaments int64   `json:"tournaments"`
 	Rounds      int64   `json:"rounds"`

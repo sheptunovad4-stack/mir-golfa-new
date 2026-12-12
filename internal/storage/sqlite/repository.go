@@ -309,7 +309,7 @@ func (r *Repository) ListTournamentResults(ctx context.Context, tournamentID int
 // ListTournamentDetails — JOIN: турниры, площадки, страны.
 func (r *Repository) ListTournamentDetails(ctx context.Context) ([]domain.TournamentDetail, error) {
 	rows, err := r.db.QueryContext(ctx, `
-		SELECT t.id, t.title,
+		SELECT t.id, t.title, t.type, t.status,
 		       COALESCE(t.start_date, ''), COALESCE(t.end_date, ''),
 		       v.name, COALESCE(v.city, ''), c.name_country
 		FROM tournaments t
@@ -325,7 +325,7 @@ func (r *Repository) ListTournamentDetails(ctx context.Context) ([]domain.Tourna
 	items := make([]domain.TournamentDetail, 0)
 	for rows.Next() {
 		var item domain.TournamentDetail
-		if err := rows.Scan(&item.ID, &item.Title, &item.StartDate, &item.EndDate,
+		if err := rows.Scan(&item.ID, &item.Title, &item.Type, &item.Status, &item.StartDate, &item.EndDate,
 			&item.Venue, &item.City, &item.Country); err != nil {
 			return nil, err
 		}
@@ -417,7 +417,7 @@ func (r *Repository) ListPlayerHoles(ctx context.Context, playerID int64) ([]dom
 // ListPlayerStats — JOIN + GROUP BY: сводка по каждому игроку (LEFT JOIN: игрок без раундов остаётся в списке).
 func (r *Repository) ListPlayerStats(ctx context.Context) ([]domain.PlayerStats, error) {
 	rows, err := r.db.QueryContext(ctx, `
-		SELECT p.last_name || ' ' || p.first_name,
+		SELECT p.id, p.last_name || ' ' || p.first_name,
 		       COUNT(DISTINCT pa.tournament_id),
 		       COUNT(ro.id),
 		       COALESCE(ROUND(AVG(ro.total_score), 1), 0),
@@ -436,7 +436,7 @@ func (r *Repository) ListPlayerStats(ctx context.Context) ([]domain.PlayerStats,
 	items := make([]domain.PlayerStats, 0)
 	for rows.Next() {
 		var item domain.PlayerStats
-		if err := rows.Scan(&item.Player, &item.Tournaments, &item.Rounds,
+		if err := rows.Scan(&item.ID, &item.Player, &item.Tournaments, &item.Rounds,
 			&item.AvgScore, &item.BestScore); err != nil {
 			return nil, err
 		}

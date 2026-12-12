@@ -21,7 +21,16 @@ func NewHandler(service *application.Service) *Handler {
 func (h *Handler) Routes() http.Handler {
 	mux := http.NewServeMux()
 
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, _ *http.Request) {
+	// Веб-интерфейс (HW4): страница и статические файлы отдаются этим же сервером.
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "web/index.html")
+	})
+	mux.Handle("GET /static/", http.StripPrefix(
+		"/static/", http.FileServer(http.Dir("web/static")),
+	))
+
+	// Описание API в JSON (раньше было на главной).
+	mux.HandleFunc("GET /api/{$}", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{
 			"name": "Go + SQLite: учебный шаблон",
 			"routes": []string{
