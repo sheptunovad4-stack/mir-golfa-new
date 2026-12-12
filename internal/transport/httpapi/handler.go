@@ -35,6 +35,11 @@ func (h *Handler) Routes() http.Handler {
 				"GET /api/rounds",
 				"GET /api/results-by-hole",
 				"GET /api/tournaments/{id}/results",
+				"GET /api/tournaments/details",
+				"GET /api/news/with-tournament",
+				"GET /api/tournaments/{id}/players",
+				"GET /api/players/{id}/holes",
+				"GET /api/players/stats",
 			},
 		})
 	})
@@ -53,6 +58,13 @@ func (h *Handler) Routes() http.Handler {
 	mux.HandleFunc("GET /api/rounds", h.listRounds)
 	mux.HandleFunc("GET /api/results-by-hole", h.listResultsByHole)
 	mux.HandleFunc("GET /api/tournaments/{id}/results", h.tournamentResults)
+
+	// Запросы с JOIN нескольких таблиц.
+	mux.HandleFunc("GET /api/tournaments/details", h.tournamentDetails)
+	mux.HandleFunc("GET /api/news/with-tournament", h.newsWithTournament)
+	mux.HandleFunc("GET /api/tournaments/{id}/players", h.tournamentPlayers)
+	mux.HandleFunc("GET /api/players/{id}/holes", h.playerHoles)
+	mux.HandleFunc("GET /api/players/stats", h.playerStats)
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusNotFound, map[string]string{"error": "route not found"})
@@ -101,13 +113,55 @@ func (h *Handler) listResultsByHole(w http.ResponseWriter, r *http.Request) {
 	respond(w, data, err)
 }
 
-func (h *Handler) tournamentResults(w http.ResponseWriter, r *http.Request) {
+// pathID читает числовой {id} из URL; при ошибке сразу отвечает 400.
+func pathID(w http.ResponseWriter, r *http.Request) (int64, bool) {
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if err != nil || id <= 0 {
-		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid tournament id"})
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid id"})
+		return 0, false
+	}
+	return id, true
+}
+
+func (h *Handler) tournamentResults(w http.ResponseWriter, r *http.Request) {
+	id, ok := pathID(w, r)
+	if !ok {
 		return
 	}
 	data, err := h.service.ListTournamentResults(r.Context(), id)
+	respond(w, data, err)
+}
+
+func (h *Handler) tournamentDetails(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListTournamentDetails(r.Context())
+	respond(w, data, err)
+}
+
+func (h *Handler) newsWithTournament(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListNewsWithTournament(r.Context())
+	respond(w, data, err)
+}
+
+func (h *Handler) tournamentPlayers(w http.ResponseWriter, r *http.Request) {
+	id, ok := pathID(w, r)
+	if !ok {
+		return
+	}
+	data, err := h.service.ListTournamentPlayers(r.Context(), id)
+	respond(w, data, err)
+}
+
+func (h *Handler) playerHoles(w http.ResponseWriter, r *http.Request) {
+	id, ok := pathID(w, r)
+	if !ok {
+		return
+	}
+	data, err := h.service.ListPlayerHoles(r.Context(), id)
+	respond(w, data, err)
+}
+
+func (h *Handler) playerStats(w http.ResponseWriter, r *http.Request) {
+	data, err := h.service.ListPlayerStats(r.Context())
 	respond(w, data, err)
 }
 

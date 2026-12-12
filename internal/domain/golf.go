@@ -77,3 +77,48 @@ type TournamentResult struct {
 	TotalScore  int64   `json:"total_score"`
 	ScoreToPar  int64   `json:"score_to_par"`
 }
+
+// TournamentDetail — турнир вместе с площадкой и страной (JOIN: tournaments, venues, countries).
+type TournamentDetail struct {
+	ID        int64  `json:"id"`
+	Title     string `json:"title"`
+	StartDate string `json:"start_date"`
+	EndDate   string `json:"end_date"`
+	Venue     string `json:"venue"`
+	City      string `json:"city"`
+	Country   string `json:"country"`
+}
+
+// NewsWithTournament — новость с названием турнира (JOIN: news, tournaments).
+type NewsWithTournament struct {
+	ID          int64  `json:"id"`
+	Title       string `json:"title"`
+	PublishedAt string `json:"published_at"`
+	Tournament  string `json:"tournament"`
+}
+
+// TournamentPlayer — участник турнира (JOIN: participations, players).
+type TournamentPlayer struct {
+	Player   string  `json:"player"`
+	Category string  `json:"category"`
+	Handicap float32 `json:"handicap"`
+}
+
+// PlayerHole — результат игрока на лунке (JOIN: results_by_hole, rounds, participations, players, tournaments).
+type PlayerHole struct {
+	Tournament  string `json:"tournament"`
+	RoundNumber int64  `json:"round_number"`
+	HoleNumber  int64  `json:"hole_number"`
+	Par         int64  `json:"par"`
+	Shots       int64  `json:"shots"`
+	ToPar       int64  `json:"to_par"`
+}
+
+// PlayerStats — сводка по игроку (JOIN + GROUP BY: players, participations, rounds).
+type PlayerStats struct {
+	Player      string  `json:"player"`
+	Tournaments int64   `json:"tournaments"`
+	Rounds      int64   `json:"rounds"`
+	AvgScore    float64 `json:"avg_score"`
+	BestScore   int64   `json:"best_score"`
+}
