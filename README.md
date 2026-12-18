@@ -1,6 +1,6 @@
 # Go + SQLite — учебный шаблон
 
-Сервер на `localhost:8080`, локальная SQLite-база и JSON API. Без HTML и дополнительных веб-фреймворков. Требуется **Go 1.23+**.
+Сервер на `localhost:8080`, веб-интерфейс, локальная SQLite-база и JSON API. Требуется **Go 1.23+**.
 
 ## Запуск (Windows, VS Code → Terminal → PowerShell)
 
@@ -12,9 +12,14 @@ go run ./cmd/server
 Откройте в браузере:
 
 - http://localhost:8080/health — сервер работает;
-- http://localhost:8080/api/examples — два примера из SQLite.
+- http://localhost:8080/ — сайт «Мир гольфа»;
+- http://localhost:8080/api/tournaments — турниры из SQLite.
 
 Остановить сервер: **Ctrl+C**. Файл базы автоматически появится в `data/app.db`.
+
+## Парсер календарей
+
+[Запуск, устройство парсера и задания для ученика](README_PARSER.md).
 
 ## Где что писать
 
@@ -22,7 +27,7 @@ go run ./cmd/server
 |---|---|
 | `internal/storage/sqlite/schema.sql` | `CREATE TABLE`, внешние ключи, индексы |
 | `internal/storage/sqlite/seed.sql` | Тестовые `INSERT` |
-| `internal/domain/example.go` | Go-структуры для данных |
+| `internal/domain/golf.go` | Go-структуры для данных |
 | `internal/storage/sqlite/repository.go` | SQL-запросы `SELECT`, `JOIN` |
 | `internal/application/service.go` | Методы сервиса и интерфейс репозитория |
 | `internal/transport/httpapi/handler.go` | HTTP-маршруты и JSON |
