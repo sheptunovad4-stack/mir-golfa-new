@@ -1,0 +1,24 @@
+{
+  "source": "demo-results",
+  "tournament_id": 1,
+  "players": [
+    {
+      "external_id": "demo-player-1",
+      "first_name": "Учебный",
+      "last_name": "Игрок",
+      "category": "Любители",
+      "handicap": 12.5,
+      "rounds": [
+        {
+          "round_number": 1,
+          "total_score": 72,
+          "score_to_par": 0,
+          "holes": [
+            {"hole_number": 1, "par": 4, "shots": 4},
+            {"hole_number": 2, "par": 3, "shots": 3}
+          ]
+        }
+      ]
+    }
+  ]
+}
